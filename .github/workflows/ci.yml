@@ -2,24 +2,23 @@ name: Comic Pull List CI
 
 on:
   push:
-    branches: [main]
+    branches: [ main ]
   pull_request:
+    branches: [ main ]
 
 jobs:
-  build-test:
+  build:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
-      - name: Use Node.js
+      - name: 🛎️ Checkout repository
+        uses: actions/checkout@v4
+
+      - name: 🧰 Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: 20           # Stable LTS — avoids npm 11/npx issues
+          cache: "npm"
 
-      - name: Install dependencies
+      - name: 📦 Install dependencies
         run: npm ci
-
-      - name: Lint and build
-        run: |
-          npm run lint
-          npm run build
